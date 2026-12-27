@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard NayoServer — Pantau dari Jauh · Nayo7See</title>
+<meta name="description" content="Pantau NayoServer dari mana pun: ketik nama pengguna Pantau dari Jauh kamu, halaman ini mengantarmu ke panel HP-mu sendiri. Password admin dimasukkan di HP kamu, tidak pernah disimpan di sini.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.gate{max-width:640px;margin:0 auto}
+.gate label{display:block;font-weight:700;margin:0 0 8px}
+.gate input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:1rem}
+.gate input::placeholder{color:var(--muted)}
+.gate .hint{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+.gate .err{display:none;color:#fda4af;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.5);border-radius:12px;padding:12px 16px;margin:14px 0 0}
+.gate .info{display:none;color:#a7f3d0;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.45);border-radius:12px;padding:12px 16px;margin:14px 0 0}
+.gate .stale{display:none;color:#fde68a;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.5);border-radius:12px;padding:14px 16px;margin:14px 0 0}
+.gate .stale strong{color:#fff}
+.gate .stale .row{margin-top:12px}
+.gate .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.gate .row .btn{cursor:pointer;font:inherit}
+.gate .row .btn[disabled]{opacity:.55;cursor:wait}
+.gate .forget{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:13px 4px}
+.privacy{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.45);border-radius:var(--radius);padding:18px 22px;color:#a7f3d0;margin-top:22px}
+.privacy strong{color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten utama</a>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="../" aria-label="Nayo7See — beranda"><span class="mark" aria-hidden="true">7</span><span>Nayo<em>7</em>See</span></a>
+  <nav aria-label="Navigasi utama">
+    <a href="../">Beranda</a>
+    <a href="../nayoserver/">NayoServer</a>
+    <a href="./" aria-current="page">Dashboard NayoServer</a>
+    <a href="../tentang/">Tentang</a>
+    <a href="https://github.com/nandayogas" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="utama" class="wrap">
+  <div class="hero">
+    <p class="eyebrow">NayoServer · Pantau dari Jauh</p>
+    <h1>Dashboard <span class="grad">NayoServer</span></h1>
+    <p class="lead">Lagi di luar kota dan mau lihat server di HP-mu? Ketik nama pengguna Pantau dari Jauh kamu di bawah — halaman ini mengantarmu langsung ke panel HP-mu sendiri. Kamu tidak perlu tahu atau mengetik alamat panel yang berubah-ubah itu; aplikasi yang melaporkannya otomatis.</p>
+  </div>
+
+  <section class="gate" aria-labelledby="masuk">
+    <h2 id="masuk">Buka dashboard saya</h2>
+    <form id="gate-form" novalidate>
+      <label for="username">Nama pengguna Pantau dari Jauh</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+             placeholder="contoh: boss_nanda" maxlength="30">
+      <p class="hint">Nama yang kamu buat di aplikasi NayoServer saat mengaktifkan Pantau dari Jauh — huruf kecil, angka, garis bawah, atau strip.</p>
+      <p class="err" id="gate-err" role="alert"></p>
+      <p class="info" id="gate-info" role="status"></p>
+      <div class="stale" id="gate-stale" role="alert">
+        <strong>HP-mu mungkin sedang mati atau offline.</strong>
+        <span id="stale-text"></span> Panelnya tetap bisa dicoba dibuka — kalau HP-nya ternyata menyala lagi, kamu langsung masuk.
+        <div class="row">
+          <button class="btn primary" type="button" id="stale-continue">Tetap Lanjut ke Panel</button>
+          <button class="btn" type="button" id="stale-retry">Periksa Lagi</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="submit" id="gate-submit">Buka Dashboard Saya</button>
+        <button class="forget" type="button" id="forget" hidden>Lupakan nama di browser ini</button>
+      </div>
+    </form>
+
+    <div class="privacy">
+      <strong>Password kamu tidak pernah ke sini.</strong> Halaman ini tidak meminta dan tidak menyimpan password. Setelah kamu diantar ke panel HP-mu, password admin dimasukkan di HP kamu sendiri. Yang disimpan di pusat hanya dua hal: nama pengguna kamu dan alamat panel HP-mu yang terakhir dilaporkan aplikasi — supaya nama itu bisa mengantarmu pulang. Kalau ada halaman lain yang meminta password admin NayoServer-mu, jangan masukkan.
+    </div>
+  </section>
+
+  <section aria-labelledby="cara">
+    <h2 id="cara">Belum mengaktifkan Pantau dari Jauh?</h2>
+    <p class="sub">Sekali aktifkan di aplikasi, sesudah itu cukup ingat nama pengguna kamu. Pastikan aplikasi NayoServer di HP server sudah versi terbaru.</p>
+    <ol class="steps">
+      <li><strong>Buka NayoServer</strong>Di HP yang jadi server, buka menu <strong>Pantau dari Jauh</strong>.</li>
+      <li><strong>Buat nama pengguna</strong>Pilih nama yang gampang kamu ingat, misalnya <strong>boss_nanda</strong>. Satu nama hanya untuk satu HP.</li>
+      <li><strong>Aktifkan</strong>Tekan aktifkan dan pastikan server serta alamat publik panel dalam keadaan jalan — aplikasi melaporkan alamat panelnya otomatis, termasuk kalau alamatnya berubah.</li>
+      <li><strong>Kembali ke halaman ini</strong>Dari HP atau komputer mana pun, buka menu <strong>Dashboard</strong>, ketik nama pengguna kamu, tekan <strong>Buka Dashboard Saya</strong>.</li>
+      <li><strong>Login admin lokal</strong>Di panel HP-mu, masuk pakai nama pengguna dan password admin yang kamu buat saat pertama pasang.</li>
+    </ol>
+    <p class="sub">HP server harus tetap menyala dan terhubung internet, dengan baterai tanpa batas untuk NayoServer — kalau HP-nya mati, panelnya ikut tidak bisa dibuka dari mana pun. Nama pengguna bisa dimatikan kapan saja dari menu Pantau dari Jauh di aplikasi.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© Nanda Yoga · Nayo7See — All rights reserved.</span>
+  <span><a href="../">Beranda</a> · <a href="../nayoserver/">NayoServer</a> · <a href="../tentang/">Tentang</a> · <a href="https://github.com/nandayogas" rel="noopener">github.com/nandayogas</a> · <a href="https://www.instagram.com/nandawg77" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@manutsengjenengi" rel="noopener">TikTok</a></span>
+</div><p class="sub"><strong>Dilarang memperjualbelikan</strong> aplikasi, source code, maupun turunannya. NayoServer gratis untuk dipakai, dipelajari, dan dibagikan ulang dengan atribusi; penggunaan komersial dilarang tanpa izin tertulis Nanda Yoga / Nayo7See.</p><p class="sub"><a href="mailto:nandayoga722@gmail.com?subject=Saran%20%26%20Kritik%20NayoServer">Saran &amp; Kritik: nandayoga722@gmail.com</a></p></footer>
+
+<script>
+(function () {
+  var KEY = "nayoserver-pantau-username";
+  var STALE_MS = 15 * 60 * 1000;
+  var USERNAME_RE = /^[a-z0-9][a-z0-9_-]{2,29}$/;
+  var input = document.getElementById("username");
+  var err = document.getElementById("gate-err");
+  var info = document.getElementById("gate-info");
+  var stale = document.getElementById("gate-stale");
+  var staleText = document.getElementById("stale-text");
+  var submit = document.getElementById("gate-submit");
+  var forget = document.getElementById("forget");
+  var pendingPanelUrl = null;
+
+  function show(el, msg) { el.textContent = msg; el.style.display = "block"; }
+  function hide(el) { el.textContent = ""; el.style.display = "none"; }
+  function clearAll() { hide(err); hide(info); stale.style.display = "none"; pendingPanelUrl = null; }
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) { input.value = saved; forget.hidden = false; }
+  } catch (e) { /* localStorage tidak tersedia: halaman tetap bekerja tanpa mengingat */ }
+
+  forget.addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    input.value = "";
+    forget.hidden = true;
+    clearAll();
+    input.focus();
+  });
+
+  function relativeTime(ms) {
+    var menit = Math.floor(ms / 60000);
+    if (menit < 60) return menit + " menit yang lalu";
+    var jam = Math.floor(menit / 60);
+    if (jam < 24) return jam + " jam yang lalu";
+    return Math.floor(jam / 24) + " hari yang lalu";
+  }
+
+  function goToPanel(panelUrl) {
+    // Pertahanan terakhir: hanya antar ke alamat https yang sah.
+    var url;
+    try { url = new URL(panelUrl); } catch (e) { url = null; }
+    if (!url || url.protocol !== "https:") {
+      clearAll();
+      show(err, "Alamat panel yang tercatat tidak sah. Coba lagi nanti, atau periksa aplikasi NayoServer di HP server kamu.");
+      return;
+    }
+    show(info, "Ketemu. Mengantar kamu ke panel HP-mu…");
+    window.location.href = url.origin;
+  }
+
+  function lookup() {
+    clearAll();
+    var username = input.value.trim().toLowerCase();
+    input.value = username;
+    if (!username) {
+      show(err, "Isi dulu nama pengguna Pantau dari Jauh kamu, contoh boss_nanda.");
+      input.focus();
+      return;
+    }
+    if (!USERNAME_RE.test(username)) {
+      show(err, "Nama pengguna hanya boleh huruf kecil, angka, garis bawah (_), atau strip (-), 3–30 karakter, diawali huruf atau angka. Periksa lagi nama yang kamu buat di aplikasi.");
+      input.focus();
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = "Mencari panel HP-mu…";
+    fetch("/api/registry/lookup?username=" + encodeURIComponent(username), {
+      headers: { "Accept": "application/json" }
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    }).then(function (result) {
+      if (result.status === 200 && result.data && result.data.panelUrl) {
+        try { localStorage.setItem(KEY, username); forget.hidden = false; } catch (e) {}
+        var lastSeen = Date.parse(result.data.lastSeen || "");
+        if (isFinite(lastSeen) && Date.now() - lastSeen > STALE_MS) {
+          pendingPanelUrl = result.data.panelUrl;
+          staleText.textContent = "Panel HP-mu terakhir terlihat " + relativeTime(Date.now() - lastSeen) + ".";
+          stale.style.display = "block";
+          return;
+        }
+        goToPanel(result.data.panelUrl);
+        return;
+      }
+      if (result.status === 404) {
+        show(err, "Nama pengguna itu tidak ditemukan. Periksa lagi ejaannya — atau mungkin Pantau dari Jauh belum diaktifkan di aplikasi NayoServer di HP server kamu. Aktifkan dulu dari menu Pantau dari Jauh di aplikasi, lalu coba lagi di sini.");
+        input.focus();
+        return;
+      }
+      if (result.status === 429) {
+        show(err, "Terlalu banyak percobaan barusan. Tunggu sebentar, lalu coba lagi.");
+        return;
+      }
+      show(err, "Pencarian panel sedang bermasalah. Coba lagi sebentar lagi.");
+    }).catch(function () {
+      show(err, "Tidak bisa menghubungi layanan pencarian panel. Periksa koneksi internet kamu, lalu coba lagi.");
+    }).finally(function () {
+      submit.disabled = false;
+      submit.textContent = "Buka Dashboard Saya";
+    });
+  }
+
+  document.getElementById("gate-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    lookup();
+  });
+  document.getElementById("stale-continue").addEventListener("click", function () {
+    if (pendingPanelUrl) goToPanel(pendingPanelUrl);
+  });
+  document.getElementById("stale-retry").addEventListener("click", function () {
+    lookup();
+  });
+})();
+</script>
+</body>
+</html>

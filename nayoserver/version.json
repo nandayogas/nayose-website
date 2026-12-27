@@ -1,0 +1,14 @@
+{
+  "versionCode": 12,
+  "versionName": "1.7.0",
+  "apkUrl": "https://nayose.my.id/nayoserver/NayoServer.apk",
+  "sha256": "46fa4a0a1ae98373e354a17d035830806dbda985a93fa06d96a19a102f41368f",
+  "sizeBytes": 11279989,
+  "changelog": [
+    "Pantau dari Jauh: nyalakan sekali di aplikasi, lalu buka nayose.my.id → Dashboard → ketik nama pengguna untuk diantar ke panel HP-mu dari mana pun",
+    "Alamat panel dilaporkan aplikasi sendiri tiap berubah — kamu tidak perlu tahu atau mengetik alamat trycloudflare",
+    "Password admin tidak pernah dikirim ke pusat; pusat hanya menyimpan nama pengguna dan alamat panel terakhir",
+    "Kode pemulihan buat mengambil alih nama pengguna saat ganti HP"
+  ],
+  "minAndroid": 26
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NayoServer — HP Android Jadi Server · Nanda Yoga (Nayo7See)</title>
+<meta name="description" content="Download NayoServer v1.7.0: APK Android yang mengubah HP jadi server/VPS pribadi. Hosting website dari ZIP, alamat publik lewat tunnel, database, terminal. Mode simpel satu tombol.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten utama</a>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="../" aria-label="Nayo7See — beranda"><span class="mark" aria-hidden="true">7</span><span>Nayo<em>7</em>See</span></a>
+  <nav aria-label="Navigasi utama">
+    <a href="../">Beranda</a>
+    <a href="./" aria-current="page">NayoServer</a>
+    <a href="../dashboard/">Dashboard NayoServer</a>
+    <a href="../tentang/">Tentang</a>
+    <a href="https://github.com/nandayogas" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="utama" class="wrap">
+  <div class="hero">
+    <p class="eyebrow">NayoServer v1.7.0 · Android 8+</p>
+    <h1>HP bekasmu, jadi <span class="grad">server beneran.</span></h1>
+    <p class="lead">NayoServer adalah aplikasi Android karya Nanda Yoga (Nayo7See) yang mengubah HP jadi server/VPS pribadi — tanpa root dan tanpa aplikasi tambahan. Hosting website, dapat alamat publik, kelola database, dan pakai terminal, semua dari satu APK. v1.7.0 menghadirkan Pantau dari Jauh lewat menu Dashboard situs ini; v1.6.1 dashboard lengkap bergauge spidometer; mode simpel: satu tombol dari ZIP sampai online.</p>
+    <div class="dlbox">
+      <p><strong style="color:var(--text)">NayoServer v1.7.0</strong> · Android 8.0 ke atas · tanpa root</p>
+      <a class="btn primary" href="NayoServer.apk" download>Download APK</a>
+      <p>Pasang menimpa versi lama — data dan website kamu tidak hilang. Aplikasi juga bisa cek update sendiri dari situs ini.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="fitur">
+    <h2 id="fitur">Fitur</h2>
+    <p class="sub">Yang benar-benar ada di aplikasi saat ini.</p>
+    <div class="feats">
+      <div class="feat"><h3>Mode Simpel Satu Tombol</h3><p>Pilih ZIP website, tekan Pasang &amp; Jalankan. Runtime, port, dan kebutuhan dasar terdeteksi otomatis — progres dan error ditulis dalam bahasa manusia, bukan log mentah.</p></div>
+      <div class="feat"><h3>Hosting Website</h3><p>Website statis maupun fullstack (Node.js, Python, PHP) dari file ZIP, lengkap dengan manajer file: pohon folder, edit teks, unggah, unduh, dan hapus.</p></div>
+      <div class="feat"><h3>Alamat Publik (Tunnel)</h3><p>Website di HP bisa dibuka dari internet lewat tunnel: alamat acak langsung jadi, atau subdomain tetap milikmu sendiri. Target port bisa dipilih.</p></div>
+      <div class="feat"><h3>Pantau dari Jauh (v1.7.0)</h3><p>Lagi di luar kota? Aktifkan Pantau dari Jauh di aplikasi dan buat nama pengguna, lalu buka menu <a href="../dashboard/">Dashboard</a> di situs ini dan ketik nama itu — kamu diantar langsung ke panel HP-mu, tanpa perlu tahu alamat panel yang berubah-ubah. Password admin dimasukkan di HP-mu sendiri, tidak pernah disimpan di pusat.</p></div>
+      <div class="feat"><h3>Database</h3><p>Database bawaan dengan SQL Editor, Table Editor visual, REST API otomatis per tabel, dan import/export.</p></div>
+      <div class="feat"><h3>Linux di Dalam Aplikasi</h3><p>Debian atau Alpine terpasang otomatis di dalam aplikasi (tanpa root), plus runtime Node.js/Python/PHP yang dikelola NayoServer sendiri.</p></div>
+      <div class="feat"><h3>Terminal &amp; Manajer Proses</h3><p>Terminal shell Android/Debian/Alpine, proses latar yang bangkit sendiri setelah aplikasi tertutup atau HP restart, log yang bisa di-scroll dan disalin.</p></div>
+      <div class="feat"><h3>Env Terenkripsi &amp; Backup</h3><p>Environment variables tersimpan terenkripsi, backup terjadwal, snapshot, cron, dan log terpusat.</p></div>
+      <div class="feat"><h3>Diagnosis Keandalan</h3><p>Skor keandalan dan tombol perbaikan langsung untuk izin notifikasi, baterai tanpa batas, dan autostart — supaya server tidak mati diam-diam di latar belakang.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cara">
+    <h2 id="cara">Cara pakai mode simpel</h2>
+    <p class="sub">Untuk yang baru pertama kali — tidak perlu tahu coding atau terminal.</p>
+    <ol class="steps">
+      <li><strong>Install APK</strong>Download dari tombol di atas, lalu pasang. Izinkan instalasi dari browser bila Android bertanya.</li>
+      <li><strong>Izinkan</strong>Setujui izin notifikasi dan baterai tanpa batas saat diminta — ini yang menjaga server tetap hidup.</li>
+      <li><strong>Tambah Website</strong>Tekan Tambah Website, lalu pilih file ZIP website kamu.</li>
+      <li><strong>Pasang &amp; Jalankan</strong>Satu tombol. Tunggu progresnya selesai; kalau ada yang kurang, aplikasi menjelaskan dengan bahasa sederhana.</li>
+      <li><strong>Alamat publik</strong>Salin alamat lokal atau alamat publiknya, bagikan, dan website kamu online dari HP-mu sendiri.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="pantau">
+    <h2 id="pantau">Pantau server dari luar kota</h2>
+    <p class="sub">Dengan Pantau dari Jauh (v1.7.0), kamu tidak perlu menyalin alamat panel apa pun.</p>
+    <ol class="steps">
+      <li><strong>Aktifkan di aplikasi</strong>Di HP server, buka menu <strong>Pantau dari Jauh</strong>, buat nama pengguna, tekan aktifkan.</li>
+      <li><strong>Buka situs ini</strong>Dari mana pun, buka <strong>nayose.my.id</strong> lalu menu <strong>Dashboard</strong>.</li>
+      <li><strong>Ketik nama pengguna</strong>Tekan <strong>Buka Dashboard Saya</strong> — kamu diantar ke panel HP-mu sendiri.</li>
+      <li><strong>Login admin lokal</strong>Password admin dimasukkan di panel HP-mu, bukan di situs ini.</li>
+    </ol>
+    <p class="sub">Yang disimpan di pusat hanya nama pengguna dan alamat panel terakhir yang dilaporkan aplikasi otomatis. <a href="../dashboard/">Buka Dashboard NayoServer</a>.</p>
+  </section>
+
+  <section aria-labelledby="syarat">
+    <h2 id="syarat">Syarat &amp; catatan jujur</h2>
+    <p class="sub">Baca ini sebelum pasang, supaya tidak kaget.</p>
+    <div class="note">
+      <p style="margin:0 0 10px"><strong>Syarat:</strong> Android 8.0 ke atas. Runtime dan Linux diunduh dari dalam aplikasi saat pertama dipakai, jadi siapkan koneksi internet dan ruang penyimpanan (Debian terpasang sekitar 450 MB).</p>
+      <p style="margin:0 0 10px"><strong>HP harus tetap menyala.</strong> Server-nya adalah HP itu sendiri: kalau HP mati, kehabisan baterai, atau internet rumah putus, website ikut offline. Kecepatan publik dibatasi kecepatan upload internetmu.</p>
+      <p style="margin:0"><strong>Baterai tanpa batas wajib diaktifkan</strong> untuk NayoServer di pengaturan Android, kalau tidak sistem akan membunuh server di latar belakang. Aplikasi memandu langkahnya, termasuk autostart khas tiap merek HP yang memang harus diatur manual.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="versi">
+    <h2 id="versi">Riwayat versi</h2>
+    <p class="sub">Ringkas, dari rilis pertama sampai sekarang. Setiap versi bisa dipasang menimpa versi sebelumnya.</p>
+    <table>
+      <thead><tr><th scope="col">Versi</th><th scope="col">Yang berubah</th></tr></thead>
+      <tbody>
+        <tr><td>v1.7.0</td><td>Pantau dari Jauh: nyalakan sekali di aplikasi, buka nayose.my.id → Dashboard → ketik nama pengguna, langsung diantar ke panel HP-mu. Password admin tetap di HP-mu, tidak disimpan di pusat.</td></tr>
+        <tr><td>v1.6.1</td><td>Dashboard lengkap bergauge spidometer (zona warna, jarum halus, tanpa angka di gauge), aktivitas bahasa manusia, aksi cepat, dan panel web jarak jauh setara untuk memantau + mengendalikan website dari browser.</td></tr>
+        <tr><td>v1.6.0</td><td>Mode simpel satu tombol untuk pengguna awam (ZIP → Pasang &amp; Jalankan → alamat publik), menu teknis di balik Mode Lanjutan, dan cek update dari nayose.my.id.</td></tr>
+        <tr><td>v1.5.1</td><td>Tunnel diperbaiki total: alamat publik langsung jalan tanpa perlu Linux terpasang, target port bisa dipilih, alamat publik menonjol dan bisa disalin, error tunnel berbahasa manusia.</td></tr>
+        <tr><td>v1.5.0</td><td>Server tidak lagi mati di latar belakang: izin dari dalam aplikasi, Diagnosis &amp; Keandalan, proses latar bangkit sendiri setelah aplikasi tertutup/HP restart, ikon menu baru.</td></tr>
+        <tr><td>v1.4.1</td><td>Perbaikan dari tes nyata di HP: terminal, npm, dan folder website di Linux kini bekerja tanpa akal-akalan manual.</td></tr>
+        <tr><td>v1.4.0</td><td>Manage Website: pohon file, cari, edit, unggah, unduh, hapus — plus perbaikan keyboard form Tambah Website.</td></tr>
+        <tr><td>v1.3.1</td><td>Perbaikan shell Debian/Alpine yang gagal menemukan perintah dasar.</td></tr>
+        <tr><td>v1.3.0</td><td>Linux Debian dan Alpine terpasang otomatis di dalam aplikasi, terminal sandbox baru, pemeriksa kompatibilitas perangkat.</td></tr>
+        <tr><td>v1.2.0</td><td>UI ungu neon menyeluruh, wizard perizinan pertama install, runtime Node.js/Python/PHP/tunnel dikelola aplikasi sendiri dengan progres instalasi nyata.</td></tr>
+        <tr><td>v1.1.0</td><td>Dashboard baru: metrik CPU/RAM/baterai/jaringan nyata, grafik performa, drawer lengkap, kartu website.</td></tr>
+        <tr><td>v1.0.0</td><td>Rilis pertama: panel web, website dari ZIP, database + REST API, env terenkripsi, file manager, terminal, backup, tunnel, dan multi-user.</td></tr>
+      </tbody>
+    </table>
+  </section>
+<section class="warn" role="alert" style="border:2px solid #f43f5e;background:rgba(244,63,94,.12);border-radius:16px;padding:18px;margin:24px 0">
+<h2 style="color:#fb7185;margin-top:0">⚠️ PERINGATAN — DILARANG MEMPERJUALBELIKAN</h2>
+<p><strong>Aplikasi ini GRATIS</strong> dari <strong>Nanda Yoga / Nayo7See</strong>. Kalau kamu membayar untuk mendapatkannya, kamu ditipu penjualnya.</p>
+<p>Siapa pun yang memperjualbelikan APK, source code, atau turunannya <strong>melanggar lisensi dan hak cipta</strong>: izin pakainya <strong>gugur otomatis</strong>, dan konten jualannya akan <strong>dilaporkan dan diminta turun (takedown)</strong> ke platform tempat berjualan.</p>
+<p>Boleh memakai, mempelajari, memodifikasi, dan membagikan ulang secara gratis dengan atribusi. Penggunaan komersial dilarang tanpa izin tertulis.</p>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© Nanda Yoga · Nayo7See — All rights reserved.</span>
+  <span><a href="../">Beranda</a> · <a href="../tentang/">Tentang</a> · <a href="https://github.com/nandayogas" rel="noopener">github.com/nandayogas</a> · <a href="https://www.instagram.com/nandawg77" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@manutsengjenengi" rel="noopener">TikTok</a></span>
+</div><p class="sub"><strong>Dilarang memperjualbelikan</strong> aplikasi, source code, maupun turunannya. NayoServer gratis untuk dipakai, dipelajari, dan dibagikan ulang dengan atribusi; penggunaan komersial dilarang tanpa izin tertulis Nanda Yoga / Nayo7See.</p><p class="sub"><a href="mailto:nandayoga722@gmail.com?subject=Saran%20%26%20Kritik%20NayoServer">Saran &amp; Kritik: nandayoga722@gmail.com</a></p></footer>
+</body>
+</html>
