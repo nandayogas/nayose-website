@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NayoServer — HP Android Jadi Server · Nanda Yoga (Nayo7See)</title>
-<meta name="description" content="Download NayoServer v1.7.0: APK Android yang mengubah HP jadi server/VPS pribadi. Hosting website dari ZIP, alamat publik lewat tunnel, database, terminal. Mode simpel satu tombol.">
+<meta name="description" content="Download NayoServer v1.7.6: APK Android yang mengubah HP jadi server/VPS pribadi. Hosting website dari ZIP, alamat publik lewat tunnel, database, terminal. Mode simpel satu tombol.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -23,11 +23,11 @@
 
 <main id="utama" class="wrap">
   <div class="hero">
-    <p class="eyebrow">NayoServer v1.7.0 · Android 8+</p>
+    <p class="eyebrow">NayoServer v1.7.6 · Android 8+</p>
     <h1>HP bekasmu, jadi <span class="grad">server beneran.</span></h1>
-    <p class="lead">NayoServer adalah aplikasi Android karya Nanda Yoga (Nayo7See) yang mengubah HP jadi server/VPS pribadi — tanpa root dan tanpa aplikasi tambahan. Hosting website, dapat alamat publik, kelola database, dan pakai terminal, semua dari satu APK. v1.7.0 menghadirkan Pantau dari Jauh lewat menu Dashboard situs ini; v1.6.1 dashboard lengkap bergauge spidometer; mode simpel: satu tombol dari ZIP sampai online.</p>
+    <p class="lead">NayoServer adalah aplikasi Android karya Nanda Yoga (Nayo7See) yang mengubah HP jadi server/VPS pribadi — tanpa root dan tanpa aplikasi tambahan. Hosting website, dapat alamat publik, kelola database, dan pakai terminal, semua dari satu APK. v1.7.6: log tersensor supaya token tunnel tidak bocor, update website dari ZIP tidak menghapus data, dependensi terpasang otomatis, reset sandi dari aplikasi, dan tombol Hentikan tidak menghapus kartu proses. Ada juga Pantau dari Jauh lewat menu Dashboard situs ini dan mode simpel: satu tombol dari ZIP sampai online.</p>
     <div class="dlbox">
-      <p><strong style="color:var(--text)">NayoServer v1.7.0</strong> · Android 8.0 ke atas · tanpa root</p>
+      <p><strong style="color:var(--text)">NayoServer v1.7.6</strong> · Android 8.0 ke atas · tanpa root</p>
       <a class="btn primary" href="NayoServer.apk" download>Download APK</a>
       <p>Pasang menimpa versi lama — data dan website kamu tidak hilang. Aplikasi juga bisa cek update sendiri dari situs ini.</p>
     </div>
@@ -73,6 +73,30 @@
     <p class="sub">Yang disimpan di pusat hanya nama pengguna dan alamat panel terakhir yang dilaporkan aplikasi otomatis. <a href="../dashboard/">Buka Dashboard NayoServer</a>.</p>
   </section>
 
+
+  <section aria-labelledby="prompt-ai">
+    <h2 id="prompt-ai">Panduan: bikin website fullstack pakai AI</h2>
+    <p class="sub">Mau website buatan AI langsung bisa dipasang di NayoServer tanpa utak-atik terminal? Salin prompt contoh ini ke AI pilihanmu, lalu upload ZIP hasilnya lewat Tambah Website.</p>
+    <div class="note" style="background:var(--card);border-color:var(--line);color:var(--muted)">
+      <pre id="prompt-nayoserver" style="white-space:pre-wrap;word-break:break-word;margin:0 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.55;color:var(--text)">Buatkan website fullstack yang siap jalan di NayoServer (server dari HP Android, tanpa root).
+
+Syarat wajib:
+1. Satu folder proyek, ZIP dengan file di root ZIP, bukan folder di dalam folder.
+2. Pilih satu stack: Node.js (package.json, script "start": "node server.js"), PHP (index.php), atau Python (requirements.txt + app.py/main.py).
+3. Server membaca port dari environment PORT, bind 0.0.0.0. Jangan hardcode port.
+4. Database SQLite file lokal di folder data/, tabel dibuat otomatis saat pertama jalan (migrasi idempotent). Jangan butuh MySQL/PostgreSQL eksternal.
+5. File upload pengguna disimpan di folder uploads/. Konfigurasi dan rahasia dari .env, sertakan .env.example tanpa nilai rahasia asli.
+6. Dependensi seminimal mungkin, versi terkunci di package-lock.json yang konsisten. Hindari paket native yang butuh compile; kalau terpaksa, sediakan fallback murni JS.
+7. Jalan di Node 20+ tanpa build step, atau sertakan hasil build-nya. Jangan butuh Docker, systemd, atau akses root.
+8. WebSocket di port yang sama dengan HTTP. Di belakang reverse proxy/tunnel: percaya header X-Forwarded-* hanya bila TRUST_PROXY=1.
+9. Sertakan README: cara jalan, variabel .env, struktur folder.
+10. Uji sendiri sebelum kirim: npm ci bersih berhasil, server nyala, halaman utama menjawab 200.</pre>
+      <button class="btn primary" type="button" id="salin-prompt">Salin Prompt</button>
+      <span id="salin-status" role="status" aria-live="polite" style="margin-left:10px"></span>
+    </div>
+    <p class="sub">Sesudah AI selesai: download ZIP-nya, buka NayoServer, tekan Tambah Website, pilih ZIP itu. NayoServer mendeteksi jenis websitenya, memasang dependensi, dan mengecek port-nya sendiri.</p>
+  </section>
+
   <section aria-labelledby="syarat">
     <h2 id="syarat">Syarat &amp; catatan jujur</h2>
     <p class="sub">Baca ini sebelum pasang, supaya tidak kaget.</p>
@@ -89,6 +113,12 @@
     <table>
       <thead><tr><th scope="col">Versi</th><th scope="col">Yang berubah</th></tr></thead>
       <tbody>
+        <tr><td>v1.7.6</td><td>Keamanan log: token tunnel tidak lagi tercetak dan semua log tersensor otomatis. Update website dari ZIP mempertahankan node_modules, data, uploads, dan .env; dependensi terpasang otomatis; proses dinyalakan lagi dan port-nya dicek.</td></tr>
+        <tr><td>v1.7.5</td><td>Reset sandi dari aplikasi, kartu website fullstack punya tombol Jalankan/Berhenti dan kolom subdomain, Hentikan tidak menghapus kartu proses (Hapus baru menghilangkan), scroll tidak loncat saat refresh, CPU tidak terbaca tidak lagi tampil -1%.</td></tr>
+        <tr><td>v1.7.4</td><td>Panel web tidak lagi blank saat dibuka dari alamat tunnel, alamat website bisa disalin dari kartu website.</td></tr>
+        <tr><td>v1.7.3</td><td>Tunnel jauh lebih andal di jaringan yang memblokir UDP, audit bug menyeluruh fase per fase, log tunnel bisa dilihat dari aplikasi.</td></tr>
+        <tr><td>v1.7.2</td><td>Pantau dari Jauh hanya melaporkan alamat panel yang terbukti hidup, alamat mati dibuat ulang otomatis, Mode Desktop untuk tampilan lebih luas.</td></tr>
+        <tr><td>v1.7.1</td><td>Perbaikan aktivasi Pantau dari Jauh yang gagal karena pengalihan alamat situs pusat.</td></tr>
         <tr><td>v1.7.0</td><td>Pantau dari Jauh: nyalakan sekali di aplikasi, buka nayose.my.id → Dashboard → ketik nama pengguna, langsung diantar ke panel HP-mu. Password admin tetap di HP-mu, tidak disimpan di pusat.</td></tr>
         <tr><td>v1.6.1</td><td>Dashboard lengkap bergauge spidometer (zona warna, jarum halus, tanpa angka di gauge), aktivitas bahasa manusia, aksi cepat, dan panel web jarak jauh setara untuk memantau + mengendalikan website dari browser.</td></tr>
         <tr><td>v1.6.0</td><td>Mode simpel satu tombol untuk pengguna awam (ZIP → Pasang &amp; Jalankan → alamat publik), menu teknis di balik Mode Lanjutan, dan cek update dari nayose.my.id.</td></tr>
@@ -116,5 +146,23 @@
   <span>© Nanda Yoga · Nayo7See — All rights reserved.</span>
   <span><a href="../">Beranda</a> · <a href="../tentang/">Tentang</a> · <a href="https://github.com/nandayogas" rel="noopener">github.com/nandayogas</a> · <a href="https://www.instagram.com/nandawg77" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@manutsengjenengi" rel="noopener">TikTok</a></span>
 </div><p class="sub"><strong>Dilarang memperjualbelikan</strong> aplikasi, source code, maupun turunannya. NayoServer gratis untuk dipakai, dipelajari, dan dibagikan ulang dengan atribusi; penggunaan komersial dilarang tanpa izin tertulis Nanda Yoga / Nayo7See.</p><p class="sub"><a href="mailto:nandayoga722@gmail.com?subject=Saran%20%26%20Kritik%20NayoServer">Saran &amp; Kritik: nandayoga722@gmail.com</a></p></footer>
+<script>
+document.getElementById('salin-prompt').addEventListener('click', async () => {
+  const teks = document.getElementById('prompt-nayoserver').textContent;
+  const status = document.getElementById('salin-status');
+  try {
+    await navigator.clipboard.writeText(teks);
+    status.textContent = 'Prompt tersalin.';
+  } catch (e) {
+    const area = document.createElement('textarea');
+    area.value = teks;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    status.textContent = 'Prompt tersalin.';
+  }
+});
+</script>
 </body>
 </html>
