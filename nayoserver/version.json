@@ -1,14 +1,14 @@
 {
-  "versionCode": 18,
-  "versionName": "1.7.6",
+  "versionCode": 19,
+  "versionName": "1.8.0",
   "apkUrl": "https://nayose.my.id/nayoserver/NayoServer.apk",
-  "sha256": "8e54cdcd0acb13a97ebb0666275d353ea782a600c400f9663a54b51e0dc97e20",
-  "sizeBytes": 11349621,
+  "sha256": "a1082aae0af9bca519a75c20595d48116aa804fcc123b8a93c74b4b906cc887d",
+  "sizeBytes": 11361909,
   "changelog": [
-    "Keamanan log: token tunnel tidak lagi masuk environment proses dan semua log (tampil, salin, panel, aktivitas) menyamarkan token/secret/password termasuk log lama",
-    "Update website dari ZIP mempertahankan node_modules, data, uploads, dan .env lama kecuali ZIP membawa penggantinya",
-    "Sesudah update, paket website dipasang otomatis (npm ci, jatuh ke npm install bila lockfile rusak) tanpa terminal",
-    "Proses website yang tadi berjalan dinyalakan lagi otomatis dan port-nya diperiksa; kegagalan tampil jujur dengan log tersamar"
+    "Mode Simpel dihapus: satu mode, satu daftar website untuk semua, website lama otomatis digabung tanpa kehilangan data",
+    "Kartu website bisa diklik masuk Kelola, ada tombol Update ZIP, Env Vars, dan Logs langsung di kartu",
+    "Tunnel yang dihentikan tidak hilang: token tersimpan, tinggal Jalankan lagi, bangkit sendiri setelah HP restart",
+    "Navigasi baru Beranda, Website, Menu, Pengaturan; deploy ZIP satu ketuk tetap ada"
   ],
   "minAndroid": 26
 }
